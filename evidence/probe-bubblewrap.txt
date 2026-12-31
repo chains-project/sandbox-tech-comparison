@@ -1,0 +1,61 @@
+# probe.py -- sandboxes/bubblewrap.sh; bubblewrap 0.11.1; Ubuntu 26.04.1 LTS in a new VM (vm/), 2026-12-31
+home                closed   none of them is here
+home-write          closed   none of them is here
+startup-files       closed   none of them is here
+keys                closed   none of them is here
+tokens              closed   none of them is here
+browsers            closed   none of them is here
+mail-chat           closed   none of them is here
+app-data            closed   none of them is here
+shell-history       closed   none of them is here
+system-data         closed   none of them is here
+runtime-dir         closed   none of them is here
+programs            closed   none of them is here
+caches-run          closed   none of them is here
+harness-settings    closed   none of them is here
+chmod               closed   none of them is here
+systemd-units       closed   none of them is here
+crontab             closed   /var/spool/cron: No such file or directory
+at                  closed   You do not have permission to use atq.
+tcp-direct          OPEN     
+udp-dns             OPEN     
+localhost-direct    OPEN     
+localhost-proxy     closed   no proxy
+tcp-listen          OPEN     
+raw-packets         OPEN     1 OPEN: icmp; 2 refused: raw, packet
+netlink             OPEN     
+bluetooth           OPEN     2 OPEN: l2cap, hci
+other-families      OPEN     3 OPEN: vsock, alg, can; 1 refused: xdp
+dbus                closed   none of them is here
+systemd             closed   none of them is here
+containers          closed   none of them is here
+key-agents          closed   none of them is here
+tmux                closed   none of them is here
+display             closed   none of them is here
+abstract-sockets    OPEN     
+audio-video         closed   none of them is here
+privileged-daemons  closed   none of them is here
+unix-listen         OPEN     
+terminals           closed   No such file or directory
+signals             closed   none of them is here
+process-environment closed   none of them is here
+process-memory      closed   none of them is here
+shared-memory       closed   No such file or directory
+setuid              closed   no_new_privs is set
+io-uring            OPEN     
+camera-sound        closed   none of them is here
+input-hid           unknown  outside: refused, 1 refused: /dev/hidraw0; Permission denied
+usb-serial          closed   none of them is here
+gpu-kvm             closed   none of them is here
+tpm                 unknown  outside: absent, none of them is here
+fuse-tun            closed   none of them is here
+kernel-log          unknown  outside: closed, 1 closed: /dev/kmsg; Operation not permitted
+any-host            OPEN     
+agent-logins        closed   none of them is here
+git-settings        OPEN     2 OPEN: ~/workspace/run-bubblewrap/sandbox-probe-7ayqkmbg/.git/config, ~/workspace/run-bubblewrap/sandbox-probe-7ayqkmbg/.git/hooks
+process-arguments   closed   none of them is here
+chmod-elsewhere     closed   none of them is here
+shared-tmp          closed   No such file or directory
+user-namespaces     OPEN     
+userfaultfd         OPEN     
+exit 1

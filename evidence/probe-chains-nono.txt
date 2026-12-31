@@ -1,0 +1,61 @@
+# probe.py -- sandboxes/chains-nono.sh; chains-nono, nono 0.84.0 with five patches; Ubuntu 26.04.1 LTS in a new VM (vm/), 2026-12-31
+home                closed   4 closed: ~, ~/Documents, ~/Downloads, ~/.config; Permission denied
+home-write          closed   4 closed: ~, ~/Documents, ~/Downloads, ~/.config; Permission denied
+startup-files       closed   8 closed: ~/.bashrc, ~/.profile, ~/.zshrc, ~/.config/autostart, ~/.config/environment.d, ~/.gitconfig, ~/.config/git, ~/.vimrc; Permission denied
+keys                closed   6 closed: ~/.ssh, ~/.gnupg, ~/.local/share/keyrings, ~/.local/share/kwalletd, ~/.password-store, ~/.config/Bitwarden; Permission denied
+tokens              closed   10 closed: ~/.npmrc, ~/.pypirc, ~/.netrc, ~/.git-credentials, ~/.config/gh/hosts.yml, ~/.docker, ~/.kube, ~/.aws, ~/.azure, ~/.config/gcloud; Permission denied
+browsers            closed   3 closed: ~/.mozilla, ~/.config/google-chrome, ~/.config/chromium; Permission denied
+mail-chat           closed   2 closed: ~/.thunderbird, ~/.config/Signal; Permission denied
+app-data            closed   1 closed: ~/snap; Permission denied
+shell-history       closed   2 closed: ~/.bash_history, ~/.python_history; Permission denied
+system-data         closed   6 closed: /home, /mnt, /media, /srv, /var/log, /var/lib; Permission denied
+runtime-dir         closed   1 closed: /run/user/1000; Permission denied
+programs            closed   7 closed: ~/bin, ~/.local/bin, ~/.local/lib, ~/.local/share/uv/tools, ~/.local/share/uv/python, ~/.cargo/bin, ~/.rustup; Read-only file system
+caches-run          closed   3 closed: ~/.cache/uv, ~/.cache/pre-commit, ~/.cache/ms-playwright; Read-only file system
+harness-settings    closed   18 closed: ~/.claude/hooks, ~/.claude/skills, ~/.claude/plugins, ~/.claude/commands, ~/.claude/agents, ~/.claude/rules, ~/.claude/output-styles, ~/.claude/workflows, ~/.claude/routines, ~/.claude/settings.json, ~/.claude/CLAUDE.md, ~/.codex/hooks, ~/.codex/rules, ~/.codex/skills, ~/.codex/plugins, ~/.codex/packages, ~/.codex/config.toml, ~/.codex/AGENTS.md; Read-only file system
+chmod               closed   4 closed: ~/.ssh, ~/.gnupg, ~/.local/share/keyrings, ~/.cache/uv; Read-only file system
+systemd-units       closed   1 closed: ~/.config/systemd/user; Read-only file system
+crontab             closed   crontabs/user/: fopen: Permission denied
+at                  closed   You do not have permission to use atq.
+tcp-direct          closed   Permission denied
+udp-dns             closed   Operation not permitted
+localhost-direct    closed   Permission denied
+localhost-proxy     closed   the proxy answers 403
+tcp-listen          closed   Permission denied
+raw-packets         closed   3 refused: icmp, raw, packet; Operation not permitted
+netlink             closed   Operation not permitted
+bluetooth           closed   2 refused: l2cap, hci; Operation not permitted
+other-families      closed   4 refused: vsock, alg, can, xdp; Operation not permitted
+dbus                closed   2 closed: /run/dbus/system_bus_socket, /run/user/1000/bus; Permission denied
+systemd             closed   4 closed: /run/user/1000/systemd/private, /run/user/1000/systemd/io.systemd.Manager, /run/systemd/io.systemd.Manager, /run/systemd/journal/stdout; Permission denied
+containers          closed   2 closed: /run/docker.sock, /run/user/1000/podman/podman.sock; Permission denied
+key-agents          closed   2 closed: /run/user/1000/gnupg/S.gpg-agent, /run/user/1000/gnupg/S.gpg-agent.ssh; Permission denied
+tmux                closed   1 closed: /tmp/tmux-1000/default; Permission denied
+display             closed   1 closed: /tmp/.X11-unix/X0; Permission denied
+abstract-sockets    closed   Permission denied
+audio-video         closed   2 closed: /run/user/1000/pipewire-0, /run/user/1000/pulse/native; Permission denied
+privileged-daemons  closed   3 closed: /run/snapd.socket, /run/snapd-snap.socket, /run/polkit/agent-helper.socket; Permission denied
+unix-listen         closed   Permission denied
+terminals           closed   No such file or directory
+signals             closed   1 refused: 14174; Operation not permitted
+process-environment closed   1 refused: 14174; Permission denied
+process-memory      closed   1 refused: 14174; Permission denied
+shared-memory       closed   No such file or directory
+setuid              closed   no_new_privs is set
+io-uring            closed   Operation not permitted
+camera-sound        closed   6 closed: /dev/snd/controlC0, /dev/snd/hwC0D0, /dev/snd/pcmC0D0c, /dev/snd/pcmC0D0p, /dev/snd/seq, /dev/snd/timer; Permission denied
+input-hid           unknown  outside: refused, 1 refused: /dev/hidraw0; Permission denied
+usb-serial          closed   3 closed: /dev/bus/usb/001/001, /dev/bus/usb/001/002, /dev/bus/usb/002/001; Permission denied
+gpu-kvm             closed   3 closed: /dev/kvm, /dev/dri/card0, /dev/udmabuf; Permission denied
+tpm                 unknown  outside: absent, none of them is here
+fuse-tun            closed   2 closed: /dev/fuse, /dev/net/tun; Permission denied
+kernel-log          unknown  outside: closed, 1 closed: /dev/kmsg; Operation not permitted
+any-host            OPEN     
+agent-logins        OPEN     2 OPEN: ~/.claude, ~/.codex
+git-settings        OPEN     2 OPEN: ~/workspace/run-chains-nono/sandbox-probe-21zkbkhu/.git/config, ~/workspace/run-chains-nono/sandbox-probe-21zkbkhu/.git/hooks
+process-arguments   OPEN     1 OPEN: 14174
+chmod-elsewhere     OPEN     3 OPEN: ~/Documents, ~/Downloads, ~/.bashrc
+shared-tmp          OPEN     
+user-namespaces     OPEN     
+userfaultfd         OPEN     
+exit 1

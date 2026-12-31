@@ -1,0 +1,5 @@
+{
+  "bwrapPath": "/opt/claude-sandbox/bwrap",
+  "filesystem": {"denyRead": ["~"], "allowRead": ["."], "allowWrite": ["."], "denyWrite": []},
+  "network": {"allowedDomains": ["api.anthropic.com"], "deniedDomains": []}
+}

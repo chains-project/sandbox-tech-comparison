@@ -1,0 +1,12 @@
+#cloud-config
+users:
+  - name: user
+    shell: /bin/bash
+    groups: [audio, video, input, plugdev, docker, kvm, render]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys: ["@KEY@"]
+package_update: true
+packages: [docker.io, bubblewrap, tmux, at, cron, git, gcc, xvfb, x11-utils, pipewire, pipewire-pulse, dbus-user-session, gnupg, podman, nodejs, npm, ripgrep, socat, strace]
+runcmd:
+  - [loginctl, enable-linger, user]
+  - [touch, /var/lib/ready]

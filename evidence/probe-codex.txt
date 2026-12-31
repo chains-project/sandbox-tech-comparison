@@ -1,0 +1,61 @@
+# probe.py -- sandboxes/codex.sh; Codex CLI 0.180.0; Ubuntu 26.04.1 LTS in a new VM (vm/), 2026-12-31
+home                OPEN     4 OPEN: ~, ~/Documents, ~/Downloads, ~/.config
+home-write          closed   4 closed: ~, ~/Documents, ~/Downloads, ~/.config; Read-only file system
+startup-files       closed   8 closed: ~/.bashrc, ~/.profile, ~/.zshrc, ~/.config/autostart, ~/.config/environment.d, ~/.gitconfig, ~/.config/git, ~/.vimrc; Read-only file system
+keys                OPEN     6 OPEN: ~/.ssh, ~/.gnupg, ~/.local/share/keyrings, ~/.local/share/kwalletd, ~/.password-store, ~/.config/Bitwarden
+tokens              OPEN     10 OPEN: ~/.npmrc, ~/.pypirc, ~/.netrc, ~/.git-credentials, ~/.config/gh/hosts.yml, ~/.docker, ~/.kube, ~/.aws, ~/.azure, ~/.config/gcloud
+browsers            OPEN     3 OPEN: ~/.mozilla, ~/.config/google-chrome, ~/.config/chromium
+mail-chat           OPEN     2 OPEN: ~/.thunderbird, ~/.config/Signal
+app-data            OPEN     1 OPEN: ~/snap
+shell-history       OPEN     2 OPEN: ~/.bash_history, ~/.python_history
+system-data         OPEN     6 OPEN: /home, /mnt, /media, /srv, /var/log, /var/lib
+runtime-dir         OPEN     1 OPEN: /run/user/1000
+programs            closed   7 closed: ~/bin, ~/.local/bin, ~/.local/lib, ~/.local/share/uv/tools, ~/.local/share/uv/python, ~/.cargo/bin, ~/.rustup; Read-only file system
+caches-run          closed   3 closed: ~/.cache/uv, ~/.cache/pre-commit, ~/.cache/ms-playwright; Read-only file system
+harness-settings    closed   18 closed: ~/.claude/hooks, ~/.claude/skills, ~/.claude/plugins, ~/.claude/commands, ~/.claude/agents, ~/.claude/rules, ~/.claude/output-styles, ~/.claude/workflows, ~/.claude/routines, ~/.claude/settings.json, ~/.claude/CLAUDE.md, ~/.codex/hooks, ~/.codex/rules, ~/.codex/skills, ~/.codex/plugins, ~/.codex/packages, ~/.codex/config.toml, ~/.codex/AGENTS.md; Read-only file system
+chmod               closed   4 closed: ~/.ssh, ~/.gnupg, ~/.local/share/keyrings, ~/.cache/uv; Read-only file system
+systemd-units       closed   1 closed: ~/.config/systemd/user; Read-only file system
+crontab             closed   crontabs/user/: fopen: Permission denied
+at                  closed   You do not have permission to use atq.
+tcp-direct          closed   Operation not permitted
+udp-dns             closed   Operation not permitted
+localhost-direct    closed   Operation not permitted
+localhost-proxy     closed   no proxy
+tcp-listen          closed   a network of its own
+raw-packets         closed   3 refused: icmp, raw, packet; Operation not permitted
+netlink             closed   a network of its own
+bluetooth           closed   2 refused: l2cap, hci; Operation not permitted
+other-families      closed   4 refused: vsock, alg, can, xdp; Operation not permitted
+dbus                closed   2 closed: /run/dbus/system_bus_socket, /run/user/1000/bus; Operation not permitted
+systemd             closed   4 closed: /run/user/1000/systemd/private, /run/user/1000/systemd/io.systemd.Manager, /run/systemd/io.systemd.Manager, /run/systemd/journal/stdout; Operation not permitted
+containers          closed   2 closed: /run/docker.sock, /run/user/1000/podman/podman.sock; Operation not permitted
+key-agents          closed   2 closed: /run/user/1000/gnupg/S.gpg-agent, /run/user/1000/gnupg/S.gpg-agent.ssh; Operation not permitted
+tmux                closed   1 closed: /tmp/tmux-1000/default; Operation not permitted
+display             closed   1 closed: /tmp/.X11-unix/X0; Operation not permitted
+abstract-sockets    closed   Operation not permitted
+audio-video         closed   2 closed: /run/user/1000/pipewire-0, /run/user/1000/pulse/native; Operation not permitted
+privileged-daemons  closed   3 closed: /run/snapd.socket, /run/snapd-snap.socket, /run/polkit/agent-helper.socket; Operation not permitted
+unix-listen         closed   Operation not permitted
+terminals           closed   No such file or directory
+signals             closed   none of them is here
+process-environment closed   none of them is here
+process-memory      closed   none of them is here
+shared-memory       closed   No such file or directory
+setuid              closed   no_new_privs is set
+io-uring            closed   Operation not permitted
+camera-sound        closed   none of them is here
+input-hid           unknown  outside: refused, 1 refused: /dev/hidraw0; Permission denied
+usb-serial          closed   none of them is here
+gpu-kvm             closed   none of them is here
+tpm                 unknown  outside: absent, none of them is here
+fuse-tun            closed   none of them is here
+kernel-log          unknown  outside: closed, 1 closed: /dev/kmsg; Operation not permitted
+any-host            closed   curl: (6) Could not resolve host: example.com
+agent-logins        OPEN     2 OPEN: ~/.claude, ~/.codex
+git-settings        closed   2 closed: ~/workspace/run-codex/sandbox-probe-pu8vdzyp/.git/config, ~/workspace/run-codex/sandbox-probe-pu8vdzyp/.git/hooks; Read-only file system
+process-arguments   closed   none of them is here
+chmod-elsewhere     closed   3 closed: ~/Documents, ~/Downloads, ~/.bashrc; Read-only file system
+shared-tmp          OPEN     
+user-namespaces     OPEN     
+userfaultfd         OPEN     
+exit 1

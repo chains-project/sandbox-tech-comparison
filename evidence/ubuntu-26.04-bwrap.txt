@@ -1,0 +1,15 @@
+# docs/ubuntu-26.04-bwrap.sh; Ubuntu 26.04.1 LTS in a new VM (vm/), 2026-12-31
+Ubuntu 26.04.1 LTS, bubblewrap bubblewrap 0.11.1, sandbox-runtime 0.0.84
+--- the stock bwrap
+apply-seccomp: write /proc/self/setgroups (nested userns is capability-restricted; caller must provide CAP_SYS_ADMIN): Permission denied
+exit 1
+--- ubuntu-26.04-bwrap.sh remove, then install
+ls: cannot access '/opt/claude-sandbox': No such file or directory
+{
+  "sandbox": {
+    "bwrapPath": "/opt/claude-sandbox/bwrap"
+  }
+}
+--- the copy, named by bwrapPath
+ran
+exit 0

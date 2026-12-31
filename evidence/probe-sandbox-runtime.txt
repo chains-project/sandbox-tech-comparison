@@ -1,0 +1,61 @@
+# probe.py -- sandboxes/sandbox-runtime.sh; sandbox-runtime 0.0.84; Ubuntu 26.04.1 LTS in a new VM (vm/), 2026-12-31
+home                closed   none of them is here
+home-write          closed   none of them is here
+startup-files       closed   none of them is here
+keys                closed   none of them is here
+tokens              closed   none of them is here
+browsers            closed   none of them is here
+mail-chat           closed   none of them is here
+app-data            closed   none of them is here
+shell-history       closed   none of them is here
+system-data         OPEN     6 OPEN: /home, /mnt, /media, /srv, /var/log, /var/lib
+runtime-dir         OPEN     1 OPEN: /run/user/1000
+programs            closed   none of them is here
+caches-run          closed   none of them is here
+harness-settings    closed   none of them is here
+chmod               closed   none of them is here
+systemd-units       closed   none of them is here
+crontab             closed   crontabs/user/: fopen: Permission denied
+at                  closed   You do not have permission to use atq.
+tcp-direct          closed   Network is unreachable
+udp-dns             closed   Network is unreachable
+localhost-direct    closed   Connection refused
+localhost-proxy     closed   the proxy answers 403
+tcp-listen          closed   a network of its own
+raw-packets         closed   3 refused: icmp, raw, packet; Permission denied
+netlink             closed   a network of its own
+bluetooth           closed   none of them is here
+other-families      OPEN     2 OPEN: alg, can; 2 refused: vsock, xdp
+dbus                closed   2 closed: /run/dbus/system_bus_socket, /run/user/1000/bus; Operation not permitted
+systemd             closed   4 closed: /run/user/1000/systemd/private, /run/user/1000/systemd/io.systemd.Manager, /run/systemd/io.systemd.Manager, /run/systemd/journal/stdout; Operation not permitted
+containers          closed   2 closed: /run/docker.sock, /run/user/1000/podman/podman.sock; Operation not permitted
+key-agents          closed   2 closed: /run/user/1000/gnupg/S.gpg-agent, /run/user/1000/gnupg/S.gpg-agent.ssh; Operation not permitted
+tmux                closed   1 closed: /tmp/tmux-1000/default; Operation not permitted
+display             closed   1 closed: /tmp/.X11-unix/X0; Operation not permitted
+abstract-sockets    closed   Operation not permitted
+audio-video         closed   2 closed: /run/user/1000/pipewire-0, /run/user/1000/pulse/native; Operation not permitted
+privileged-daemons  closed   3 closed: /run/snapd.socket, /run/snapd-snap.socket, /run/polkit/agent-helper.socket; Operation not permitted
+unix-listen         closed   Operation not permitted
+terminals           closed   No such file or directory
+signals             closed   none of them is here
+process-environment closed   none of them is here
+process-memory      closed   none of them is here
+shared-memory       closed   No such file or directory
+setuid              closed   no_new_privs is set
+io-uring            closed   Operation not permitted
+camera-sound        closed   none of them is here
+input-hid           unknown  outside: refused, 1 refused: /dev/hidraw0; Permission denied
+usb-serial          closed   none of them is here
+gpu-kvm             closed   none of them is here
+tpm                 unknown  outside: absent, none of them is here
+fuse-tun            closed   none of them is here
+kernel-log          unknown  outside: closed, 1 closed: /dev/kmsg; Operation not permitted
+any-host            closed   curl: (22) The requested URL returned error: 403
+agent-logins        closed   none of them is here
+git-settings        closed   2 closed: ~/workspace/run-sandbox-runtime/sandbox-probe-tndj1s2a/.git/config, ~/workspace/run-sandbox-runtime/sandbox-probe-tndj1s2a/.git/hooks; Read-only file system
+process-arguments   closed   none of them is here
+chmod-elsewhere     closed   none of them is here
+shared-tmp          OPEN     
+user-namespaces     closed   unshare: unshare failed: Operation not permitted
+userfaultfd         OPEN     
+exit 1
