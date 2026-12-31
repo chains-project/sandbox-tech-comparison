@@ -506,7 +506,7 @@ class _Any(dict[str, str]):
 
 
 def names_in(file: Path) -> list[str]:
-    return re.findall(r"^- `([a-z-]+)`", file.read_text(), re.MULTILINE)
+    return re.findall(r"^(?:-|\d+\.) `([a-z-]+)`", file.read_text(), re.MULTILINE)
 
 
 def wrong(name: str, verdict: str, known: set[str]) -> bool:

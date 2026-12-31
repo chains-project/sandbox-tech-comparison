@@ -23,8 +23,8 @@ What a command run by a coding agent can reach on a Linux desktop, if nothing st
 
 ### Jobs that would run outside
 
-- `systemd-units`: adding or changing a user service or timer. Starting one is `dbus` and
-  `systemd`, whose sockets `systemctl` and `systemd-run` need
+- `systemd-units`: adding or changing a user service or timer. Starting one needs the sockets
+  of `dbus` and `systemd`, which `systemctl` and `systemd-run` use
 - `crontab`: reading or changing it
 - `at`: reading or adding jobs
 
