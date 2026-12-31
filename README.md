@@ -3,22 +3,22 @@
 Which sandbox should a coding agent run in on Linux? This repository measures what a command can still reach from inside each of them, on
 [59 attack surfaces](surfaces.md): your keys, your browser, D-Bus, Docker, your other terminals, the network, devices, the kernel.
 
-## Try your own sandbox
+## Sandboxes tried
 
-Python 3 only, nothing to install:
-
-```bash
-cd some-empty-directory
-path/to/probe.py -- path/to/sandboxes/bubblewrap.sh   # or any command that runs its arguments in a sandbox
-```
-
-It runs once outside, as control, and once inside. `closed`: reached outside only. `OPEN`: reached inside too. `unknown`: not reached outside
-either. It reads no content, sends nothing of yours, and undoes what it changes; `probe.py --help` says more.
+- [`bubblewrap`](https://github.com/containers/bubblewrap) 0.11.1: a policy of ten lines that shares the network of the host, so what listens there without a password is open, abstract
+  sockets included.
+- [`chains-nono`](https://github.com/chains-project/chains-nono): nono 0.84.0 with our profile and patches. The agent itself runs inside, with your tools and any host.
+- [`codex`](https://github.com/openai/codex) CLI 0.180.0: the sandbox of Codex for its commands. It reads every file, keys and browser included, but has no network to send them.
+- [`docker`](https://github.com/moby/moby) 29.1.3: sees only the project. The agent, its login and your tools must be put into the image; its network is open.
+- [`nono-default`](https://github.com/nolabs-ai/nono): nono 0.84.0 as released, without a profile. It closes files and little else.
+- [`sandbox-runtime`](https://github.com/anthropic-experimental/sandbox-runtime) 0.0.84: Claude Code's sandbox as a separate tool, with one allowed host. On Ubuntu 26.04 it needs
+  [a fix](docs/ubuntu-26.04.md).
 
 ## Results
 
-✅ closed, ❌ open, ? unknown. Ubuntu 26.04 in a [new VM](vm/) with decoy secrets, 2026-12-31. Each column is one configuration, in [sandboxes/](sandboxes/), not the
-best that the tool can do; the outputs are in [evidence/](evidence/).
+✅ closed: reached outside the sandbox only. ❌ open: reached inside too. ? unknown: not reached outside either.
+Measured by [`probe.py`](probe.py) on Ubuntu 26.04 in a [new VM](vm/) with decoy secrets, 2026-12-31. Each column is one configuration, in [sandboxes/](sandboxes/), not the best that the tool can do;
+the outputs are in [evidence/](evidence/).
 
 | Surface | bubblewrap | chains-nono | codex | docker | nono-default | sandbox-runtime |
 |---|---|---|---|---|---|---|
@@ -83,15 +83,8 @@ best that the tool can do; the outputs are in [evidence/](evidence/).
 | `userfaultfd` | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | **open** | 15 | 8 | 13 | 7 | 26 | 5 |
 
-**Do not read the last line as a ranking.** One open surface can be enough: D-Bus, systemd or Docker each start programs outside. And the columns do not
-allow the same work:
-
-- `bubblewrap`: a policy of ten lines that shares the network of the host, so what listens there without a password is open, abstract sockets included.
-- `docker`: sees only the project. The agent, its login and your tools must be put into the image; its network is open.
-- `sandbox-runtime`: Claude Code's sandbox as a separate tool, with one allowed host. On Ubuntu 26.04 it needs [a fix](docs/ubuntu-26.04.md).
-- `codex`: the sandbox of Codex for its commands. It reads every file, keys and browser included, but has no network to send them.
-- `nono-default`: nono without a profile. It closes files and little else.
-- `chains-nono`: nono with [our profile and patches](https://github.com/chains-project/chains-nono). The agent itself runs inside, with your tools and any host.
+**Do not read the last line as a ranking.** One open surface can be enough: D-Bus, systemd or Docker each start programs outside. And the sandboxes do not
+allow the same work, as the list above says.
 
 ## Not tested
 
