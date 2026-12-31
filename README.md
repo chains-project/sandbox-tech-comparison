@@ -5,9 +5,9 @@ Which sandbox should a coding agent run in on Linux? This repository measures wh
 
 ## Sandboxes tried
 
+- SHOWCASE: [`chains-nono`](https://github.com/chains-project/chains-nono): nono 0.84.0 with our profile and patches. The agent itself runs inside, with your tools and any host.
 - [`bubblewrap`](https://github.com/containers/bubblewrap) 0.11.1: a policy of ten lines that shares the network of the host, so what listens there without a password is open, abstract
   sockets included.
-- [`chains-nono`](https://github.com/chains-project/chains-nono): nono 0.84.0 with our profile and patches. The agent itself runs inside, with your tools and any host.
 - [`codex`](https://github.com/openai/codex) CLI 0.180.0: the sandbox of Codex for its commands. It reads every file, keys and browser included, but has no network to send them.
 - [`docker`](https://github.com/moby/moby) 29.1.3: sees only the project. The agent, its login and your tools must be put into the image; its network is open.
 - [`nono-default`](https://github.com/nolabs-ai/nono): nono 0.84.0 as released, without a profile. It closes files and little else.
@@ -93,10 +93,6 @@ allow the same work, as the list above says.
 - firejail, systemd-run, gVisor, virtual machines
 - other distributions, macOS
 
-## Add a sandbox
+## Related work
 
-Write `sandboxes/NAME.sh`, which runs its arguments confined with the current directory writable. Run the probe with it in the VM, save the output
-as `evidence/probe-NAME.txt`, and replace the table by what `results.py` prints. The VM: put the
-[cloud image](https://cloud-images.ubuntu.com/releases/26.04/release/) in `vm/`, run `vm/start.sh`, copy this repository into it, and run `vm/setup.sh` there.
-
-More: [papers and tools on staging, rollback and observation](docs/related-work.md).
+[papers and tools on staging, rollback and observation](docs/related-work.md).
